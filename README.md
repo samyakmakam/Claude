@@ -44,6 +44,37 @@ npx agent-skill-scanner ./skills --fail-on high
 Exit codes: `0` pass · `1` findings at/above `--fail-on` · `2` usage error.
 Add `--json` for machine-readable output.
 
+For GitHub Actions, save this as `.github/workflows/scan-skills.yml` in
+the repository that holds your skills. Adjust `./skills` to your directory.
+The second checkout pins the scanner separately from the code under review.
+
+```yaml
+name: Scan skills
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: samyakmakam/Claude
+          ref: 7d45019df9fbd2d60a64c46409cb05324b2e3b33
+          path: .skill-scanner
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node .skill-scanner/src/cli.js ./skills --fail-on high
+```
+
+A high or critical finding fails the job. To update the scanner, review
+the new revision and replace the pinned commit in `ref`.
+
 ## What it checks
 
 | Category | Examples |
