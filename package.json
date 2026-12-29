@@ -1,0 +1,46 @@
+{
+  "author": "Samyak Makam",
+  "bin": {
+    "agent-skill-scanner": "src/cli.js"
+  },
+  "bugs": {
+    "url": "https://github.com/samyakmakam/Claude/issues"
+  },
+  "description": "Static security scanner for AI agent skills and MCP server configs. Catch prompt injection, exfiltration and pipe-to-shell before you install.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./src/scanner.js"
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/samyakmakam/Claude#readme",
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "mcp",
+    "security",
+    "prompt-injection",
+    "claude",
+    "scanner"
+  ],
+  "license": "MIT",
+  "main": "src/scanner.js",
+  "name": "agent-skill-scanner",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samyakmakam/Claude.git"
+  },
+  "scripts": {
+    "scan:bad": "node src/cli.js examples/bad-skill --fail-on high",
+    "scan:good": "node src/cli.js examples/good-skill",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
